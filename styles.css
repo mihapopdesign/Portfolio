@@ -1,0 +1,1040 @@
+/* ============================================================
+   Mihaela Popescu — Portfolio
+   Design tokens
+   ============================================================ */
+:root {
+  --white: #fafafc;
+  --pink: #f7a6d5;
+  --fuchsia: #ea4ba8;
+  --icy: #bfeaf5;
+  --periwinkle: #4a6dfa;
+  --mist: #d9dce3;
+  --plum: #352b4f;
+  --plum-deep: #211a33;
+  --plum-black: #17121f;
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "Poppins", "Inter", sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* colour tokens — dark theme only */
+  color-scheme: dark;
+  --bg: var(--plum-black);
+  --text: var(--mist);
+  --text-soft: rgba(217, 220, 227, 0.78);
+  --text-faint: rgba(217, 220, 227, 0.55);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --nav-scrolled: rgba(23, 18, 31, 0.82);
+  --accent-hover: var(--fuchsia);
+  --surface-veil: rgba(200, 200, 210, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-weight: 300;
+  transition:
+    background 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--fuchsia);
+  color: var(--white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--periwinkle);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--fuchsia);
+}
+
+/* ============================================================
+   Watercolor ambient wash — CSS-generated, no image asset
+   ============================================================ */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wash::before,
+.wash::after {
+  content: "";
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  filter: blur(70px);
+  opacity: 0.55;
+  transition: opacity 0.5s var(--ease);
+}
+.wash::before {
+  top: -22vw;
+  right: -18vw;
+  background: radial-gradient(
+    circle at 30% 30%,
+    var(--fuchsia),
+    var(--pink) 55%,
+    transparent 78%
+  );
+}
+.wash::after {
+  bottom: -26vw;
+  left: -20vw;
+  background: radial-gradient(
+    circle at 60% 40%,
+    var(--periwinkle),
+    var(--icy) 60%,
+    transparent 78%
+  );
+}
+.wash::before,
+.wash::after {
+  opacity: 0.32;
+}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem clamp(1.25rem, 4vw, 3rem);
+  color: var(--text);
+  background: var(--surface-veil);
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    padding 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+.site-nav.is-scrolled {
+  background: var(--nav-scrolled);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--border);
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+}
+.brand-logo img {
+  height: 3.8rem;
+  width: auto;
+  display: block;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+.nav-links a {
+  position: relative;
+  padding-bottom: 0.2rem;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.35s var(--ease);
+}
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: currentColor;
+  cursor: pointer;
+  width: 2.2rem;
+  height: 2.2rem;
+  position: relative;
+  z-index: 210;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  right: 0.4rem;
+  height: 1.5px;
+  background: currentColor;
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.3s var(--ease),
+    top 0.3s var(--ease);
+}
+.nav-toggle span {
+  top: 1.05rem;
+}
+.nav-toggle span::before {
+  top: -0.5rem;
+}
+.nav-toggle span::after {
+  top: 0.5rem;
+}
+.nav-toggle.is-open span {
+  background: transparent;
+}
+.nav-toggle.is-open span::before {
+  top: 0;
+  transform: rotate(45deg);
+  background: var(--text);
+}
+.nav-toggle.is-open span::after {
+  top: 0;
+  transform: rotate(-45deg);
+  background: var(--text);
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  transform: translateY(-100%);
+  transition:
+    transform 0.5s var(--ease),
+    background 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+.mobile-menu.is-open {
+  transform: translateY(0);
+}
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+/* ============================================================
+   Home — hero
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem clamp(1.25rem, 6vw, 5rem) 4rem;
+  overflow: hidden;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 1.05;
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--fuchsia);
+  font-weight: 600;
+}
+.hero h2 em {
+  font-style: normal;
+  color: var(--fuchsia);
+  font-weight: 600;
+}
+.hero p {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.7;
+  width: 70%;
+  color: var(--text-soft);
+  margin: 0 auto 2.25rem;
+}
+.hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.hero-scroll .line {
+  width: 2.4rem;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+  overflow: hidden;
+}
+.hero-scroll .line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fuchsia);
+  transform: translateX(-100%);
+  animation: hero-line 2.4s var(--ease) infinite;
+}
+@keyframes hero-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================================
+   Home — project grid (3-column, hover-to-reveal)
+   ============================================================ */
+.work {
+  position: relative;
+  background: var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  transition: background 0.4s var(--ease);
+}
+.project-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.tile-media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.045);
+  transition: transform 1s var(--ease);
+}
+.project-tile:hover .tile-media {
+  transform: scale(1);
+}
+
+.tile-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+}
+
+/* Fills the tile with your photo once added; the gradient above stays
+   underneath as a placeholder/fallback if an image is missing. */
+.tile-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 18, 31, 0.6);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.project-tile:hover .tile-scrim {
+  opacity: 1;
+}
+
+.tile-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  padding: clamp(1.1rem, 2.2vw, 1.9rem);
+  color: var(--white);
+}
+.tile-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+.tile-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  line-height: 1.18;
+  max-width: 15rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.45s var(--ease) 0.05s,
+    transform 0.45s var(--ease) 0.05s;
+}
+.project-tile:hover .tile-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+.project-tile:hover .tile-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* per-project palette variants */
+.t-1 .tile-media::before {
+  background: radial-gradient(
+    120% 100% at 15% 20%,
+    #f3b6d9 0%,
+    #ea4ba8 46%,
+    #7a2f66 100%
+  );
+}
+.t-2 .tile-media::before {
+  background: radial-gradient(
+    120% 100% at 85% 15%,
+    #cfe0ff 0%,
+    #4a6dfa 50%,
+    #1c2e7a 100%
+  );
+}
+.t-3 .tile-media::before {
+  background: radial-gradient(
+    120% 100% at 20% 80%,
+    #d7f3fb 0%,
+    #6fc2dd 45%,
+    #23566e 100%
+  );
+}
+.t-4 .tile-media::before {
+  background: radial-gradient(
+    120% 100% at 80% 75%,
+    #f6d4ee 0%,
+    #b26bd9 45%,
+    #3a1f66 100%
+  );
+}
+.t-5 .tile-media::before {
+  background: radial-gradient(
+    120% 100% at 50% 15%,
+    #e3e7ff 0%,
+    #7a8bea 45%,
+    #2a2f7a 100%
+  );
+}
+.t-6 .tile-media::before {
+  background: radial-gradient(
+    120% 100% at 30% 85%,
+    #ffd9ec 0%,
+    #ea4ba8 40%,
+    #3a1230 100%
+  );
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  padding: 2.5rem clamp(1.25rem, 6vw, 5rem);
+  background:
+    linear-gradient(135deg, rgba(247, 166, 213, 0.22), rgba(74, 109, 250, 0.14)),
+    var(--surface-veil);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text);
+}
+.site-footer .brand-logo img {
+  height: 5rem;
+}
+.footer-meta {
+  font-size: calc(0.95rem + 1pt);
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.footer-meta a:hover {
+  color: var(--fuchsia);
+}
+.footer-meta a[href^="mailto:"] {
+  font-weight: 700;
+  color: var(--fuchsia);
+}
+.footer-meta a[href^="mailto:"]:hover {
+  color: var(--periwinkle);
+}
+
+.about-section {
+  position: relative;
+  width: 75%;
+  margin: 0 auto;
+  padding: 4rem 0;
+  text-align: center;
+}
+.about-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  margin: 0.75rem 0 1.25rem;
+  color: var(--fuchsia);
+}
+.about-section p:not(.eyebrow) {
+  width: 70%;
+  margin: 0 auto 1.25rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+@media (max-width: 640px) {
+  .hero p,
+  .about-section p:not(.eyebrow) {
+    width: 90%;
+  }
+  .about-section {
+    width: 90%;
+  }
+}
+
+/* ============================================================
+   Project detail page
+   ============================================================ */
+.p-hero {
+  position: relative;
+  padding: 9.5rem clamp(1.25rem, 6vw, 5rem) 5rem;
+  text-align: center;
+  overflow: hidden;
+}
+.p-hero .wash::before {
+  opacity: 0.28;
+}
+.p-hero .wash::after {
+  opacity: 0.28;
+}
+.p-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.p-hero .eyebrow {
+  color: var(--fuchsia);
+}
+.p-hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  color: var(--text);
+  margin: 1rem 0 1.5rem;
+  line-height: 1.08;
+}
+.p-hero p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+  margin: 0 auto 1.75rem;
+}
+.p-credit {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+}
+.p-credit span {
+  color: var(--fuchsia);
+}
+
+.p-media {
+  margin: 0 clamp(1.25rem, 6vw, 5rem) 3rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  position: relative;
+  background: linear-gradient(135deg, #4a6dfa 0%, #352b4f 55%, #ea4ba8 100%);
+}
+/* Fills the block with your photo once added; the gradient above stays
+   underneath as a placeholder/fallback if an image is missing. */
+.p-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-media .play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.p-media .play span {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.p-media .play svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: var(--white);
+  margin-left: 3px;
+}
+
+.p-section {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 1rem;
+  text-align: center;
+}
+.p-section .eyebrow {
+  color: var(--fuchsia);
+}
+.p-section h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  margin: 0.75rem 0 1.1rem;
+}
+.p-section p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.p-gallery {
+  max-width: 74rem;
+  margin: 2.75rem auto 0;
+  padding: 0 clamp(1.25rem, 6vw, 3rem);
+  display: grid;
+  gap: 20px;
+}
+/* galleries stacked directly under each other keep the same 20px spacing */
+.p-gallery + .p-gallery {
+  margin-top: 20px;
+}
+.p-gallery.cols-1 {
+  grid-template-columns: 1fr;
+}
+.p-gallery.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.p-gallery.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.p-plate {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+/* Fills the plate with your photo once added; the gradient behind it
+   stays as a placeholder/fallback if an image is missing. */
+.p-plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darkens the bottom of the plate so the caption stays readable over a photo */
+.p-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(23, 18, 31, 0.65), transparent 55%);
+  pointer-events: none;
+}
+
+.p-plate span {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.p-plate img {
+  cursor: zoom-in;
+}
+
+/* ============================================================
+   Lightbox (project photo viewer)
+   ============================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 13, 24, 0.92);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s var(--ease),
+    visibility 0s linear 0.3s;
+}
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.3s var(--ease),
+    visibility 0s linear 0s;
+}
+.lightbox-figure {
+  position: relative;
+  max-width: min(92vw, 1400px);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.35rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  transform: scale(0.97);
+  opacity: 0;
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+.lightbox.is-open .lightbox-img.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+.lightbox-caption {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--white);
+  cursor: pointer;
+  border-radius: 50%;
+  transition:
+    background 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.lightbox-close {
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.6rem;
+}
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+.lightbox-prev {
+  left: 1.25rem;
+}
+.lightbox-next {
+  right: 1.25rem;
+}
+@media (max-width: 640px) {
+  .lightbox-close {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .lightbox-prev,
+  .lightbox-next {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .lightbox-prev {
+    left: 0.5rem;
+  }
+  .lightbox-next {
+    right: 0.5rem;
+  }
+}
+
+.g1 {
+  background: linear-gradient(140deg, #f7a6d5, #ea4ba8 60%, #352b4f);
+}
+
+.g2 {
+  background: linear-gradient(140deg, #bfeaf5, #4a6dfa 60%, #211a33);
+}
+.g3 {
+  background: linear-gradient(140deg, #d9dce3, #8a93b8 55%, #2a2440);
+}
+.g4 {
+  background: linear-gradient(140deg, #ea4ba8, #4a6dfa 65%, #17121f);
+}
+.g5 {
+  background: linear-gradient(140deg, #fce3f1, #f7a6d5 55%, #7a2f66);
+}
+.g6 {
+  background: linear-gradient(140deg, #e3e7ff, #4a6dfa 55%, #1c2e7a);
+}
+.logo {
+  aspect-ratio: 16/20;
+}
+.wide {
+  aspect-ratio: 16/10;
+}
+.three {
+  aspect-ratio: 5/4;
+}
+.banners {
+	aspect-ratio: 16/9;}
+
+.ar-16x9 {
+  aspect-ratio: 16/9;
+}
+.ar-4x5 {
+  aspect-ratio: 5/4;
+}
+.p-gallery.mobile-frame {
+  max-width: 18rem;
+}
+.ar-mobile {
+  aspect-ratio: 9/16;
+}
+
+.p-gallery.marz-duo {
+  grid-template-columns: 3fr 1fr;
+  align-items: start;
+}
+.ar-marz-desktop {
+  aspect-ratio: 1600/1023;
+}
+.ar-marz-mobile {
+  aspect-ratio: 1600/3107;
+}
+@media (max-width: 640px) {
+  .p-gallery.marz-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.p-nextproject {
+  margin-top: 6rem;
+  border-top: 1px solid var(--border);
+}
+.p-nextproject a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem clamp(1.25rem, 6vw, 5rem);
+}
+.p-nextproject .eyebrow {
+  color: var(--text-faint);
+}
+.p-nextproject h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  margin: 0.4rem 0 0;
+  transition: color 0.3s var(--ease);
+}
+.p-nextproject a:hover h3 {
+  color: var(--fuchsia);
+}
+.p-nextproject .arrow-circle {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--text);
+  transition:
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.p-nextproject a:hover .arrow-circle {
+  background: var(--fuchsia);
+  border-color: var(--fuchsia);
+  color: var(--white);
+  transform: translateX(4px);
+}
+
+@media (max-width: 1000px) {
+  .work {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-toggle {
+    display: block;
+  }
+  .work {
+    grid-template-columns: 1fr;
+  }
+  .project-tile {
+    aspect-ratio: 4 / 3.2;
+  }
+  .p-gallery.cols-2,
+  .p-gallery.cols-3 {
+    grid-template-columns: 1fr;
+  }
+  .p-nextproject a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
